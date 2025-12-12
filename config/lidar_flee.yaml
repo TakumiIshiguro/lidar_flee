@@ -1,4 +1,4 @@
-lidar_flee:
+/**:
   ros__parameters:
     cloud_topic: /livox/lidar
     cmd_vel_topic: /cmd_vel
@@ -10,3 +10,4 @@ lidar_flee:
     max_z: 2.0
     sector_count: 12
     min_points_per_sector: 5
+    verbose: true

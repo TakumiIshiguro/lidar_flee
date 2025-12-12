@@ -32,10 +32,11 @@ public:
     max_speed_ = this->declare_parameter<double>("max_speed", 0.5);
     gain_ = this->declare_parameter<double>("gain", 0.8);
     ignore_range_ = this->declare_parameter<double>("ignore_range", 0.2);
-    min_z_ = this->declare_parameter<double>("min_z", -10.0);
-    max_z_ = this->declare_parameter<double>("max_z", 10.0);
+    min_z_ = this->declare_parameter<double>("min_z", -0.2);
+    max_z_ = this->declare_parameter<double>("max_z", 1.0);
     sector_count_ = this->declare_parameter<int>("sector_count", 12);
     min_points_per_sector_ = this->declare_parameter<int>("min_points_per_sector", 5);
+    verbose_ = this->declare_parameter<bool>("verbose", true);
 
     cmd_pub_ = this->create_publisher<geometry_msgs::msg::Twist>(cmd_vel_topic_, 10);
     cloud_sub_ = this->create_subscription<sensor_msgs::msg::PointCloud2>(
@@ -118,6 +119,14 @@ private:
     cmd.linear.x = desired_speed * std::cos(escape_angle);
     cmd.linear.y = desired_speed * std::sin(escape_angle);
 
+    if (verbose_) {
+      const double escape_deg = escape_angle * 180.0 / M_PI;
+      RCLCPP_INFO_THROTTLE(
+        this->get_logger(), *this->get_clock(), 1000,
+        "best_sector=%d count=%d min_dist=%.2f m -> escape %.1f deg speed=%.2f m/s",
+        best_sector, max_count, nearest_in_sector, escape_deg, desired_speed);
+    }
+
     cmd_pub_->publish(cmd);
   }
 
@@ -131,6 +140,7 @@ private:
   double max_z_{10.0};
   int sector_count_{12};
   int min_points_per_sector_{5};
+  bool verbose_{false};
 
   rclcpp::Publisher<geometry_msgs::msg::Twist>::SharedPtr cmd_pub_;
   rclcpp::Subscription<sensor_msgs::msg::PointCloud2>::SharedPtr cloud_sub_;
