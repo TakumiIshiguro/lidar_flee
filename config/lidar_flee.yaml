@@ -1,0 +1,12 @@
+lidar_flee:
+  ros__parameters:
+    cloud_topic: /livox/lidar
+    cmd_vel_topic: /cmd_vel
+    safe_distance: 1.0
+    max_speed: 0.5
+    gain: 0.8
+    ignore_range: 0.2
+    min_z: -0.5
+    max_z: 2.0
+    sector_count: 12
+    min_points_per_sector: 5
