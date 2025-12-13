@@ -10,11 +10,16 @@ find_package(rclcpp REQUIRED)
 find_package(sensor_msgs REQUIRED)
 find_package(geometry_msgs REQUIRED)
 
+include_directories(include)
+
 add_executable(flee_node src/flee_node.cpp)
 ament_target_dependencies(flee_node rclcpp sensor_msgs geometry_msgs)
 
 install(TARGETS flee_node
   DESTINATION lib/${PROJECT_NAME})
+
+install(DIRECTORY include/
+  DESTINATION include)
 
 install(DIRECTORY config
   DESTINATION share/${PROJECT_NAME})
